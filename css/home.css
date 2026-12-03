@@ -1,0 +1,140 @@
+/* =========================================================
+   MANSEAS — LANDING PAGE
+   1 Hero: featured latest book   2 Independent publisher + Explore   3 Publish with us
+   ========================================================= */
+:root{--blue:#38a8ff;--blood:#d4112a}
+
+/* ---------- 1. HERO: Jason, the Heartless Beast ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:5vw;align-items:center;
+  padding:130px 7vw 120px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 76% 42%,#1b5d4e 0,#0f3e34 34%,#071f1b 76%)}
+.hero:before{content:'';position:absolute;inset:0;z-index:-2;background:url(../assets/images/emerald-facets.svg) center/cover;opacity:.24;
+  -webkit-mask-image:linear-gradient(100deg,transparent 12%,#000 72%);mask-image:linear-gradient(100deg,transparent 12%,#000 72%)}
+.hero:after{content:'';position:absolute;left:0;right:0;bottom:0;height:200px;z-index:-1;background:linear-gradient(transparent,#0d3129)}
+
+.hero-copy h1{font:500 clamp(50px,6.4vw,100px)/.94 var(--serif);letter-spacing:-.02em;color:#fff;margin:28px 0 22px}
+.hero-copy h1 em{color:var(--em-300);font-weight:500}
+.hero-copy .sub{font:italic 500 clamp(21px,2vw,27px)/1.3 var(--serif);color:var(--em-200);margin:0 0 22px}
+.hero-copy .copy{font-size:18px;line-height:1.75;color:#bfd6d0;max-width:490px;margin:0 0 38px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.cue{display:inline-flex;align-items:center;gap:12px;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--em-200)}
+.cue:after{content:'';width:1px;height:34px;background:linear-gradient(var(--em-300),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* the book, framed (as in the sketch) */
+.stage-wrap{justify-self:center;width:min(500px,100%);transition:opacity 1.4s ease .2s,transform 1.4s var(--ease) .2s}
+html.hjs:not(.h-ready) .stage-wrap{opacity:0;transform:translateY(40px) scale(.97)}
+.stage{position:relative;aspect-ratio:1/1.12;border-radius:36px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(150deg,#ffffff18,#ffffff05 55%,#ffffff0d);border:1px solid #ffffff30;
+  box-shadow:0 60px 110px -40px #000c,inset 0 1px 0 #ffffff33;backdrop-filter:blur(8px)}
+.stage:before{content:'';position:absolute;inset:0;z-index:-2;background:url(../assets/images/emerald-facets.svg) center/cover;opacity:.5}
+/* the blue compound: a glow that beats */
+.glow{position:absolute;left:50%;top:50%;width:86%;aspect-ratio:1;margin:-43% 0 0 -43%;z-index:-1;border-radius:50%;
+  background:radial-gradient(circle,#38a8ffcc 0,#38a8ff55 30%,#38a8ff00 68%);filter:blur(10px);animation:heart 1.7s ease-in-out infinite}
+@keyframes heart{0%{transform:scale(.9);opacity:.55}10%{transform:scale(1.06);opacity:.95}20%{transform:scale(.96);opacity:.65}30%{transform:scale(1.1);opacity:1}55%,100%{transform:scale(.9);opacity:.55}}
+.bubbles{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bub{position:absolute;bottom:-20px;border-radius:50%;border:1px solid #9bd5ff88;background:radial-gradient(circle at 30% 30%,#d9f0ffaa,#38a8ff22 60%,transparent);
+  animation:rise var(--t,10s) linear var(--dl,0s) infinite;opacity:0}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}12%{opacity:.9}100%{transform:translate(var(--dx,20px),-560px) scale(1.1);opacity:0}}
+.book{position:absolute;left:50%;top:50%;width:53%;margin:0;transform:translate(-50%,-50%);z-index:1;perspective:900px;animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.book img{width:100%;border-radius:4px;box-shadow:0 40px 70px -18px #000d,0 0 60px #38a8ff55,0 0 0 1px #ffffff22;
+  transform:rotate(-2deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
+.ecg{position:absolute;left:0;right:0;bottom:7%;width:100%;height:70px;z-index:2;overflow:visible}
+.ecg path{fill:none;stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ecg .base{stroke:#ffffff22}
+.ecg .beat{stroke:var(--blood);filter:drop-shadow(0 0 6px #ff3b4e);stroke-dasharray:.16 .84;stroke-dashoffset:1;animation:ecg 2.6s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:0}}
+.tag-latest{position:absolute;top:22px;left:22px;z-index:3;padding:8px 14px;border-radius:999px;background:#071f1bcc;border:1px solid #ffffff2a;font:600 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--em-100)}
+
+/* ---------- 2. INDEPENDENT PUBLISHER ---------- */
+.intro{position:relative;padding:170px 7vw 150px;background:var(--em-900);overflow:hidden;isolation:isolate}
+.intro:before{content:'';position:absolute;right:-6%;top:0;bottom:0;width:46%;z-index:-1;background:url(../assets/images/emerald-facets.svg) center/cover;opacity:.2;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 70%);mask-image:linear-gradient(to right,transparent,#000 70%)}
+.intro h2{font:500 clamp(46px,8.2vw,132px)/.92 var(--serif);letter-spacing:.015em;text-transform:uppercase;color:#fff;margin:30px 0 40px}
+.intro h2 em{font-style:normal;color:var(--em-300)}
+.intro .lede{font-size:19px;line-height:1.8;color:#bcd3cd;max-width:560px;margin:0 0 44px}
+
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.choice{position:relative;min-height:520px;border-radius:30px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:46px;isolation:isolate;
+  box-shadow:0 0 0 1px #ffffff26 inset,0 40px 80px -50px #000;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+html.hjs .choice.rv{transition:opacity 1s ease,transform 1s var(--ease),box-shadow .7s var(--ease);transition-delay:var(--d,0ms),var(--d,0ms),0s}
+html.hjs .choice.rv.in:hover{transform:translateY(-10px);transition-delay:0s;box-shadow:0 0 0 1px #ffffff40 inset,0 60px 90px -40px #000}
+.choice:hover{transform:translateY(-10px)}
+.choice:focus-visible{outline:2px solid var(--em-300);outline-offset:6px}
+.choice .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.choice:hover .bg{transform:scale(1.07)}
+.choice.fiction{color:#fff;box-shadow:0 0 0 1px #ffffff26 inset}
+.choice.fiction:after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 10%,#87b9b055,transparent 55%);opacity:0;transition:opacity .8s}
+.choice.fiction:hover:after{opacity:1}
+.choice.fiction:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#071f1b00 0%,#071f1b8c 36%,#071f1bf0 78%)}
+.choice.nonfiction{color:var(--em-900);background:var(--silk) url(../assets/images/silk.svg) center/cover}
+.choice small{position:absolute;top:36px;left:46px;font:italic 500 22px var(--serif);opacity:.8}
+.choice h3{font:500 clamp(46px,5vw,76px)/.96 var(--serif);letter-spacing:-.02em;margin:0 0 10px}
+.choice p{margin:0 0 26px;font:italic 500 26px/1.2 var(--serif)}
+.choice.fiction p{color:var(--em-300)}
+.choice.nonfiction p{color:var(--em-600)}
+.choice .go{display:inline-flex;align-items:center;gap:14px;font:500 15px var(--sans)}
+.choice .go b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;font-weight:400;transition:transform .5s var(--ease),background .4s,color .4s}
+.choice:hover .go b{transform:rotate(-45deg)}
+.choice.fiction:hover .go b{background:#fff;color:var(--em-900)}
+.choice.nonfiction:hover .go b{background:var(--em-800);color:#fff;border-color:var(--em-800)}
+
+/* ---------- 3. PUBLISH WITH US ---------- */
+.publish{position:relative;padding:170px 7vw 160px;background:linear-gradient(180deg,#0d3129,#0f3e34 60%,#0d3129);overflow:hidden;isolation:isolate;text-align:center}
+.publish:before{content:'';position:absolute;inset:0;z-index:-1;background:url(../assets/images/emerald-facets.svg) center/cover;opacity:.14;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 0,transparent 70%);mask-image:radial-gradient(ellipse at 50% 50%,#000 0,transparent 70%)}
+.publish .eyebrow{justify-content:center}
+.publish h2{font:500 clamp(46px,7vw,112px)/.95 var(--serif);letter-spacing:-.02em;color:#fff;margin:30px 0 44px}
+.publish h2 em{color:var(--em-300);font-weight:500}
+.studio{display:inline-flex;align-items:center;gap:18px;padding:20px 34px;border-radius:999px;border:1px solid #ffffff50;font:500 19px var(--serif);letter-spacing:.01em;color:#fff;
+  transition:background .5s var(--ease),color .5s var(--ease),transform .5s var(--ease),box-shadow .5s}
+.studio b{font:400 20px var(--sans);transition:transform .5s var(--ease)}
+.studio:hover{background:#fff;color:var(--em-900);transform:translateY(-3px);box-shadow:0 26px 60px -24px #87b9b0}
+.studio:hover b{transform:translate(4px,-4px)}
+.publish small{display:block;margin-top:22px;color:var(--muted);font-size:14px}
+
+/* ---------- values band ---------- */
+.values{background:var(--em-950);display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);position:relative}
+.values div{padding:44px 4vw;display:flex;align-items:baseline;gap:18px;border-right:1px solid var(--line)}
+.values div:last-child{border-right:0}
+.values small{font:italic 500 20px var(--serif);color:var(--em-300)}
+.values b{font:500 clamp(24px,2.4vw,34px)/1.1 var(--serif);color:#fff}
+
+/* ---------- divisions heading (inside Explore) ---------- */
+.choices-head{margin-top:90px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:6px}
+.choices-head h3{font:500 clamp(40px,4.6vw,68px)/1 var(--serif);letter-spacing:-.02em;color:#fff;margin:18px 0 0}
+.choices-head h3 em{color:var(--em-300);font-weight:500}
+.choices-head>p{margin:0;max-width:340px;color:var(--muted);font-size:15.5px}
+.choice .tagline{margin:0 0 14px;font:italic 500 clamp(24px,2.3vw,32px)/1.2 var(--serif)}
+.choice .desc{margin:0 0 26px;max-width:380px;font:400 15.5px/1.6 var(--sans);opacity:.9}
+.choice.fiction .tagline{color:var(--em-300)}
+.choice.nonfiction .tagline{color:var(--em-600)}
+.choice.nonfiction .desc{color:#3f5a53}
+
+/* ---------- who we are ---------- */
+.who{padding:150px 7vw 130px;background:var(--em-950);display:grid;grid-template-columns:.95fr 1.05fr;gap:8vw}
+.who h2{font:500 clamp(42px,5.2vw,78px)/.98 var(--serif);letter-spacing:-.02em;margin:24px 0 0;color:#fff}
+.who h2 em{color:var(--em-300);font-weight:500}
+.who-body p{font-size:19px;line-height:1.8;color:#bcd3cd;margin:0 0 44px;max-width:560px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:1px solid var(--line);padding-top:30px}
+.principles i{display:block;width:26px;height:2px;background:var(--em-300);margin-bottom:20px}
+.principles b{display:block;font:600 23px/1.15 var(--serif);color:#fff;margin-bottom:8px}
+.principles span{font-size:14.5px;line-height:1.6;color:var(--muted)}
+.publish .pub-copy{max-width:520px;margin:-12px auto 40px;font-size:18px;color:#bcd3cd}
+.foot-top img{height:auto;width:min(280px,70vw)}
+
+/* ---------- responsive ---------- */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;padding:120px 7vw 90px;gap:56px}
+  .stage-wrap{width:min(400px,92%)}
+  .cue{display:none}
+  .intro,.publish{padding:110px 7vw 100px}
+  .choices{grid-template-columns:1fr}
+  .choice{min-height:400px;padding:32px}
+  .choice small{left:32px}
+  .values{grid-template-columns:1fr}
+  .values div{border-right:0;border-bottom:1px solid var(--line);padding:30px 7vw}
+  .who{grid-template-columns:1fr;gap:50px;padding:100px 7vw 90px}
+  .principles{grid-template-columns:1fr}
+}

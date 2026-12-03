@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071f1b">
+<meta name="description" content="Manseas fiction: choose your series and step into a world.">
+<title>Fiction | Manseas Publishing</title>
+<script>
+(function(){var r=document.documentElement;r.classList.add("hjs");
+try{if(sessionStorage.getItem("mx")){r.classList.add("mx-pending");r.style.background=({dark:"#050505",fiction:"#0d3129",nonfiction:"#f7f8f8",light:"#f7f8f8"})[sessionStorage.getItem("mxc")]||"#0d3129"}}catch(e){}
+setTimeout(function(){r.classList.add("h-ready")},3500)})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/transitions.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/music.js" defer></script>
+<script src="js/transitions.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body class="site">
+
+<header class="s-header" id="sHeader">
+  <a class="s-logo" href="index.html" aria-label="Manseas Publishing — home"><img src="assets/images/logo-white-mark.png" alt="Manseas Publishing"></a>
+  <button class="s-menu" id="sMenu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sNav"><span></span></button>
+  <nav class="s-nav" id="sNav">
+    <a href="index.html">Home</a>
+    <a href="#series">Series</a>
+    <a href="non-fiction.html" data-mx-expand="nonfiction">Non-fiction ↗</a>
+  </nav>
+</header>
+
+<main>
+  <section class="p-hero">
+    <a class="crumb hr" style="--i:0" href="index.html">← Home</a>
+    <p class="eyebrow hr" style="--i:1">Manseas Fiction / Series directory</p>
+    <h1 class="hr" style="--i:2">Choose<br>your <em>wish.</em></h1>
+    <p class="lede hr" style="--i:3">Every Manseas fiction series has its own doorway. Enter one and meet the story on its own terms.</p>
+  </section>
+
+  <section class="cards" id="series">
+    <div class="label-row"><span>Our fiction series</span><span>Select a world</span></div>
+    <a class="division richard rv" href="richard.html">
+      <p class="kicker">Richard Duology / Active</p>
+      <h2>Richard<br><em>Duology.</em></h2>
+      <p class="copy">Jason: The Heartless Beast is Book One. A blue compound. A changed heart. A beast that cannot be contained.</p>
+      <span class="division-arrow">Enter the Richard series ↗</span>
+      <div class="division-orb" aria-hidden="true">R</div>
+    </a>
+
+    <article class="division xseries rv" style="--d:140ms">
+      <img class="bg" src="assets/images/emerald-facets.svg" alt="" aria-hidden="true">
+      <p class="kicker">X Series / In development</p>
+      <h2>X Series<br><em>unknown.</em></h2>
+      <p class="copy">A new world is assembling behind the scenes. Details will be revealed when the time is right.</p>
+      <span class="division-arrow">Signals incoming</span>
+      <div class="division-orb" aria-hidden="true">X</div>
+    </article>
+
+    <article class="division upcoming rv" style="--d:120ms">
+      <div>
+        <p class="kicker">Upcoming</p>
+        <h2>The next world<br>is <em>loading.</em></h2>
+      </div>
+      <div>
+        <div class="blur-type" aria-hidden="true">REDACTED<br>FOR NOW</div>
+        <span class="tail">New series. New rules. Coming soon.</span>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="s-footer">
+  <div class="foot-top">
+    <div>
+      <img src="assets/images/logo-white-mark.png" alt="Manseas Publishing">
+      <p>Stories beyond the ordinary.</p>
+    </div>
+    <div class="foot-links">
+      <div><b>Explore</b><a href="fiction.html" data-mx-expand="fiction">Fiction</a><a href="non-fiction.html" data-mx-expand="nonfiction">Non-fiction</a></div>
+      <div><b>Company</b><a href="index.html#about">About Manseas</a><a href="index.html#publish">Publish with us</a><a href="mailto:hello@manseaspublishing.com">hello@manseaspublishing.com</a></div>
+    </div>
+  </div>
+  <div class="foot-bottom"><span>© <span id="year"></span> Manseas Publishing. All rights reserved.</span><span>Independent. Curious. Carefully made.</span></div>
+</footer>
+
+</body>
+</html>

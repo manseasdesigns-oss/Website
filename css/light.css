@@ -1,0 +1,86 @@
+/* =========================================================
+   NON-FICTION — CRYSTAL WHITE
+   A lighter, clearer room: knowledge, study, engineering.
+   Crystal green returns only as the accent.
+   ========================================================= */
+html[data-theme="light"]{background:#f7f8f8}
+html[data-theme="light"] body.site{background:#f7f8f8;color:#0d3129}
+html[data-theme="light"] .site ::selection{background:#0d3129;color:#fff}
+
+/* header */
+html[data-theme="light"] .s-header{background:#f7f8f8b3}
+html[data-theme="light"] .s-header.scrolled{background:#f7f8f8eb;border-color:#0d312922}
+html[data-theme="light"] .s-nav a:not(.btn){color:#0f3e34}
+html[data-theme="light"] .s-nav a:not(.btn):after{background:#2a7a67}
+html[data-theme="light"] .s-menu{border-color:#0d312930;background:#fff}
+html[data-theme="light"] .s-menu span,html[data-theme="light"] .s-menu span:before{background:#0d3129}
+html[data-theme="light"] .btn-light{background:#0d3129;color:#fff}
+
+/* hero: white crystal + a faint study grid */
+html[data-theme="light"] .p-hero{background:linear-gradient(180deg,#ffffff 0,#f1f4f4 100%);color:#0d3129}
+html[data-theme="light"] .p-hero:before{background:url(../assets/images/crystal-white.svg) center/cover;opacity:.95;width:56%;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 70%);mask-image:linear-gradient(to right,transparent,#000 70%)}
+html[data-theme="light"] .p-hero:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(#0d312910 1px,transparent 1px),linear-gradient(90deg,#0d312910 1px,transparent 1px);background-size:48px 48px;
+  -webkit-mask-image:linear-gradient(100deg,#000 5%,transparent 62%);mask-image:linear-gradient(100deg,#000 5%,transparent 62%)}
+html[data-theme="light"] .crumb{color:#2a7a67}
+html[data-theme="light"] .eyebrow{color:#2a7a67}
+html[data-theme="light"] .eyebrow.dot:before{background:#2a7a67;box-shadow:0 0 0 4px #2a7a6733}
+html[data-theme="light"] .p-hero h1{color:#0d3129}
+html[data-theme="light"] .p-hero h1 em,html[data-theme="light"] .fun h2 em,html[data-theme="light"] .dev h2 em,html[data-theme="light"] .journal h2 em{color:#2a7a67}
+html[data-theme="light"] .p-hero p.lede{color:#4b625c}
+html[data-theme="light"] .p-hero .idx{color:#2a7a67}
+
+/* "make knowledge fun" */
+html[data-theme="light"] .fun{background:#fff}
+html[data-theme="light"] .fun h2{color:#0d3129}
+html[data-theme="light"] .fun>p{color:#4b625c}
+
+/* cards */
+html[data-theme="light"] .cards{background:linear-gradient(180deg,#fff,#eef2f1)}
+html[data-theme="light"] .label-row{color:#2a7a67;border-color:#0d312922}
+html[data-theme="light"] .cards .division{box-shadow:0 0 0 1px #0d312918 inset,0 30px 60px -40px #0d312966}
+/* Electronics: the one crystal-green card */
+html[data-theme="light"] .division.electronics{background:#0d3129;color:#fff}
+html[data-theme="light"] .division.electronics:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#071f1b00 0%,#071f1b8c 36%,#071f1bf0 78%)}
+html[data-theme="light"] .division.electronics .kicker{color:#87b9b0}
+html[data-theme="light"] .division.electronics h2 em{color:#87b9b0}
+html[data-theme="light"] .division.electronics p.copy{color:#cfe2dd}
+html[data-theme="light"] .division.electronics .division-arrow{color:#fff}
+html[data-theme="light"] .division.electronics .division-orb{color:#ffffff0d}
+/* Soon: white crystal */
+html[data-theme="light"] .division.soon{color:#0d3129;background:#f4f7f7}
+html[data-theme="light"] .division.soon:before{background:linear-gradient(180deg,#ffffff00 20%,#ffffffd9 88%)}
+html[data-theme="light"] .division.soon .kicker{color:#2a7a67}
+html[data-theme="light"] .division.soon h2{color:#0d3129}
+html[data-theme="light"] .division.soon p.copy{color:#3f5a53}
+html[data-theme="light"] .division.soon .division-arrow{color:#1b5d4e}
+html[data-theme="light"] .division.soon .division-orb{color:#0d312912}
+
+/* in development */
+html[data-theme="light"] .dev{background:#f2f5f4}
+html[data-theme="light"] .dev h2{color:#0d3129}
+html[data-theme="light"] .dev-copy{color:#4b625c}
+html[data-theme="light"] .dev .eyebrow{color:#2a7a67}
+html[data-theme="light"] .coming-stack div{border-color:#0d312922;background:#ffffffcc;box-shadow:0 20px 40px -30px #0d312977}
+html[data-theme="light"] .coming-stack div+div{background:#e9f1ef}
+html[data-theme="light"] .coming-stack div:hover{background:#fff}
+html[data-theme="light"] .coming-stack small{color:#2a7a67}
+html[data-theme="light"] .coming-stack b{color:#0d312914}
+html[data-theme="light"] .coming-stack span{color:#0d3129}
+
+/* journals */
+html[data-theme="light"] .journal{background:#fff}
+html[data-theme="light"] .journal:before{background:url(../assets/images/crystal-white.svg) center/cover;opacity:.9;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 0,transparent 72%);mask-image:radial-gradient(ellipse at 50% 50%,#000 0,transparent 72%)}
+html[data-theme="light"] .journal h2{color:#0d3129}
+html[data-theme="light"] .journal p{color:#4b625c}
+html[data-theme="light"] .journal .eyebrow{color:#2a7a67}
+
+/* footer */
+html[data-theme="light"] .s-footer{background:#e9eeed;color:#4b625c}
+html[data-theme="light"] .foot-top{border-color:#0d312922}
+html[data-theme="light"] .foot-links b{color:#2a7a67}
+html[data-theme="light"] .foot-links a:hover{color:#0d3129}
+html[data-theme="light"] .foot-bottom{color:#6c837c}
+html[data-theme="light"] .foot-top img{height:auto;width:min(260px,70vw)}

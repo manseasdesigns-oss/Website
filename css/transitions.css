@@ -1,0 +1,131 @@
+/* =========================================================
+   MANSEAS — PAGE TRANSITIONS
+   1. Strip wipe        (every normal page-to-page link)
+   2. Richard dive      (fiction → Richard: iris closes, heartbeat)
+   3. Richard arrival   (eyelid opens on the world of Richard)
+   4. Scroll reveals    (non-Richard pages)
+   ========================================================= */
+
+/* ---------- Hold the page back while an entry animation boots ---------- */
+html.mx-pending body{visibility:hidden;animation:mx-unhide 0s linear 4.5s forwards}
+@keyframes mx-unhide{to{visibility:visible}}
+
+/* ---------- 1. STRIP WIPE ---------- */
+.mx-strips{position:fixed;inset:0;z-index:99998;display:flex;pointer-events:none;--c:#0d3129;--a:#dcebe7}
+.mx-strips.dark{--c:#050505;--a:#d41120}
+.mx-strips i{flex:1 0 calc(100% / 6 + 1px);margin-left:-1px;background:var(--c);transform:scaleY(0);transform-origin:bottom;
+  transition:transform .55s cubic-bezier(.76,0,.24,1);transition-delay:calc(var(--i) * 55ms)}
+.mx-strips i:first-child{margin-left:0}
+.mx-strips.on i{transform:scaleY(1)}
+.mx-strips.start i{transition:none;transform:scaleY(1)}
+.mx-strips.off i{transform-origin:top;transform:scaleY(0);transition:transform .6s cubic-bezier(.76,0,.24,1);transition-delay:calc(var(--i) * 55ms)}
+.mx-label{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  font:500 12px 'DM Sans',sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--a);opacity:0;transition:opacity .25s .35s}
+.mx-strips.on .mx-label,.mx-strips.start .mx-label{opacity:1}
+.mx-strips.off .mx-label{opacity:0;transition-delay:0s}
+.mx-label:after{content:'';position:absolute;left:50%;top:calc(50% + 26px);width:46px;height:1px;background:var(--a);transform:translateX(-50%)}
+
+/* ---------- 1b. EXPAND (landing card grows into the next page) ---------- */
+.mx-expand{position:fixed;z-index:99998;pointer-events:none;overflow:hidden;background:#0d3129}
+.mx-expand.fiction{background:#0d3129 url(../assets/images/emerald-facets.svg) center/cover}
+.mx-expand.nonfiction{background:#f7f8f8 url(../assets/images/silk.svg) center/cover}
+.mx-expand.full{inset:0;width:auto;height:auto;left:0;top:0}
+.mx-expand .mx-logo{position:absolute;left:50%;top:50%;width:min(340px,58vw);height:auto;transform:translate(-50%,-50%) scale(.94);opacity:0;transition:opacity .6s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.mx-expand.logo-on .mx-logo{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.mx-expand:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff2e 50%,transparent 65%);transform:translateX(-120%)}
+.mx-expand.logo-on:after{transform:translateX(120%);transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
+.mx-expand.lift{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.76,0,.24,1)}
+html.mx-leaving main,html.mx-leaving header,html.mx-leaving footer{transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .9s ease;transform:scale(.975);opacity:.5}
+
+/* ---------- 4. SCROLL REVEALS (generic pages) ---------- */
+.mx-reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.mx-reveal.mx-in{opacity:1;transform:none}
+
+/* ---------- Teaser: the Richard card feels wrong when you hover it ---------- */
+a.division[href="richard.html"]:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 75% 100%,#6b060d 0,#0b0405 62%);opacity:0;transition:opacity .7s;z-index:0}
+a.division[href="richard.html"]:hover:before,a.division[href="richard.html"]:focus-visible:before{opacity:1}
+a.division[href="richard.html"]:hover,a.division[href="richard.html"]:focus-visible{border-color:#d41120;box-shadow:0 0 70px #d4112030,inset 0 0 90px #000}
+a.division[href="richard.html"] .division-orb{transition:color .7s,transform .7s}
+a.division[href="richard.html"]:hover .division-orb{color:#d4112033;transform:scale(1.08) rotate(-3deg)}
+a.division[href="richard.html"] h2 em,a.division[href="richard.html"] .division-arrow{transition:color .6s}
+a.division[href="richard.html"]:hover h2 em,a.division[href="richard.html"]:hover .division-arrow{color:#ff2a3a}
+a.division[href="richard.html"]:hover .kicker{color:#d41120}
+
+/* ---------- 2. RICHARD DIVE (runs on the page you are leaving) ---------- */
+html.rx-diving,html.rx-diving body{overflow:hidden!important}
+html.rx-diving body>header,html.rx-diving .progress,html.rx-diving footer{transition:opacity .6s;opacity:0}
+html.rx-diving main{transition:transform 1.7s cubic-bezier(.55,0,.2,1),filter 1.5s ease-in;
+  transform:scale(1.55);filter:brightness(.22) saturate(.15) contrast(1.35) sepia(.5) hue-rotate(-35deg)}
+html.rx-diving body{background:#050505;transition:background 1s}
+
+.rx-overlay{position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden;background:transparent}
+.rx-iris{position:absolute;inset:0;background:#000;--r:150vmax;--cx:50%;--cy:50%;
+  -webkit-mask:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r),#000 calc(var(--r) + 140px));
+          mask:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r),#000 calc(var(--r) + 140px))}
+.rx-red{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 50%,#d4112066 0,#d4112018 38%,transparent 70%);mix-blend-mode:screen}
+.rx-red.beat{animation:rx-beat .55s ease-out}
+.rx-red.beat2{animation:rx-beat .55s ease-out}
+@keyframes rx-beat{0%{opacity:0;transform:scale(.7)}18%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+.rx-shake{animation:rx-shake .5s linear}
+@keyframes rx-shake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,2px)}}
+.rx-text{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 8vw}
+.rx-line{font:12px/1.8 'DM Mono',monospace;letter-spacing:.42em;text-transform:uppercase;color:#cfc6b8;min-height:1.8em}
+.rx-line.red{color:#ff2a3a;text-shadow:0 0 22px #d41120,2px 0 #00aef055,-2px 0 #ff000055}
+.rx-line:after{content:'';display:inline-block;width:.55em;height:1em;margin-left:.4em;background:currentColor;vertical-align:-.15em;animation:rx-caret .8s steps(1) infinite}
+.rx-line.done:after{display:none}
+@keyframes rx-caret{50%{opacity:0}}
+
+/* ---------- 3. RICHARD ARRIVAL (eyelid opens) ---------- */
+.rx-arrive{position:fixed;inset:0;z-index:99999;overflow:hidden;background:transparent}
+.rx-eye{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#ff2a3a 0,#8e0912 22%,#2b0206 52%,#000 80%);opacity:1;transition:opacity 1.3s ease .15s}
+.rx-eye.fade{opacity:0}
+.rx-lid{position:absolute;left:0;right:0;height:51%;background:#000;transition:transform 1.25s cubic-bezier(.7,0,.15,1);will-change:transform;z-index:2}
+.rx-lid.top{top:0;border-bottom:1px solid #3a0508;box-shadow:0 18px 60px #000}
+.rx-lid.bottom{bottom:0;border-top:1px solid #3a0508;box-shadow:0 -18px 60px #000}
+.rx-arrive.slit .rx-lid.top{transform:translateY(-5%)}
+.rx-arrive.slit .rx-lid.bottom{transform:translateY(5%)}
+.rx-arrive.open .rx-lid.top{transform:translateY(-104%)}
+.rx-arrive.open .rx-lid.bottom{transform:translateY(104%)}
+.rx-arrive.quick .rx-lid{transition-duration:.9s}
+.rx-arrive .rx-text{z-index:3;transition:opacity .5s}
+.rx-arrive.slit .rx-text{opacity:0}
+.rx-ring{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;border:1px solid #d41120;opacity:0;z-index:3}
+.rx-ring.beat{animation:rx-ring 1.1s ease-out}
+@keyframes rx-ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(70)}}
+.rx-arrive.gone{opacity:0;transition:opacity .5s;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .mx-strips i,.mx-strips.off i{transition-duration:.01s;transition-delay:0s}
+  .mx-reveal{opacity:1;transform:none;transition:none}
+  .rx-lid,.rx-eye{transition-duration:.01s}
+}
+
+/* ---------- SOUND TOGGLE ---------- */
+.mx-sound{position:fixed;left:22px;bottom:22px;z-index:95;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid #ffffff3a;background:#071f1b99;color:#fff;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;
+  transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,background .4s,opacity .4s}
+.mx-sound:hover{transform:scale(1.08)}
+.mx-sound:focus-visible{outline:2px solid #87b9b0;outline-offset:3px}
+.mx-sound i{display:block;width:3px;height:15px;border-radius:2px;background:currentColor;transform:scaleY(.22);transform-origin:center;transition:transform .4s}
+.mx-sound[data-state="on"] i{animation:mx-eq 1.3s ease-in-out infinite}
+.mx-sound[data-state="on"] i:nth-child(2){animation-delay:.18s}.mx-sound[data-state="on"] i:nth-child(3){animation-delay:.36s}.mx-sound[data-state="on"] i:nth-child(4){animation-delay:.54s}
+@keyframes mx-eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.mx-sound[data-state="off"]{opacity:.75}
+.mx-sound[data-state="off"]:after{content:'';position:absolute;width:26px;height:1.5px;background:currentColor;transform:rotate(-45deg);border-radius:2px}
+.mx-sound[data-state="wait"]{animation:mx-wait 2.2s ease-out infinite}
+@keyframes mx-wait{0%{box-shadow:0 0 0 0 #87b9b077}70%,100%{box-shadow:0 0 0 18px #87b9b000}}
+.mx-sound .tip{position:absolute;left:60px;white-space:nowrap;font:500 12px 'DM Sans',system-ui,sans-serif;letter-spacing:.06em;background:#071f1bee;color:#e4efec;padding:9px 14px;border-radius:999px;
+  opacity:0;transform:translateX(-6px);pointer-events:none;transition:opacity .4s,transform .4s}
+.mx-sound:hover .tip,.mx-sound.hint .tip{opacity:1;transform:none}
+html[data-mx-mood="bright"] .mx-sound{border-color:#0d312933;background:#ffffffd9;color:#0d3129}
+html[data-mx-mood="bright"] .mx-sound .tip{background:#ffffffee;color:#0d3129;box-shadow:0 8px 24px -10px #0d312966}
+html[data-mx-mood="bright"] .mx-sound[data-state="wait"]{animation-name:mx-wait-l}
+@keyframes mx-wait-l{0%{box-shadow:0 0 0 0 #2a7a6766}70%,100%{box-shadow:0 0 0 18px #2a7a6700}}
+html[data-mx-theme="dark"] .mx-sound{border-color:#d4112066;background:#050505b3;color:#ff4a58}
+html[data-mx-theme="dark"] .mx-sound .tip{background:#050505ee;color:#e6dfd4}
+@media(max-width:600px){.mx-sound{left:14px;bottom:14px;width:44px;height:44px}}
+
+/* light strips (leaving the crystal-white page) + sound hint on the Richard arrival */
+.mx-strips.light{--c:#eef2f1;--a:#0d3129}
+.rx-hint{position:absolute;left:0;right:0;bottom:12vh;text-align:center;z-index:4;font:500 11px 'DM Sans',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#ff6a76;opacity:0;animation:rx-hint 1.2s ease .6s forwards}
+@keyframes rx-hint{to{opacity:.85}}
